@@ -1,0 +1,11 @@
+class Solution(object):
+    def reverse(self, x):
+        s = str(abs(x))
+        rev = s[::-1]
+        limit = "2147483648" if x < 0 else "2147483647"
+        if len(rev) > len(limit) or (len(rev) == len(limit) and rev > limit):
+            return 0
+        rev = int(rev)
+        if x < 0:
+            rev = -rev
+        return rev
